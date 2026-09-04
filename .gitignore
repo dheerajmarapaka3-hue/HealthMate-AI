@@ -1,0 +1,50 @@
+﻿# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+env/
+
+# Environment / secrets
+.env
+.env.*
+!.env.example
+
+# Database
+*.db
+*.sqlite
+*.sqlite3
+
+# Node
+node_modules/
+**/node_modules/
+dist/
+**/dist/
+
+# Archives
+*.zip
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Temporary project documentation
+project-structure.txt
+project_tree.txt
+
+# Local Git backup
+.git-old/
+
+# Generated API snapshot
+healthmate-openapi.json
+
+# Temporary backups
+*.bak
