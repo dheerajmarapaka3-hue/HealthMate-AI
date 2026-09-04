@@ -9,18 +9,14 @@ class Settings(BaseSettings):
 
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 60
 
-    GEMINI_API_KEY: str
+    OPENROUTER_API_KEY: str
 
-    GEMINI_MODEL: str = "gemini-2.5-flash"
+    OPENROUTER_MODEL: str = "openai/gpt-5.3-chat"
 
     model_config = SettingsConfigDict(
-
         env_file=".env",
-
         env_file_encoding="utf-8",
-
         extra="ignore"
-
     )
 
 

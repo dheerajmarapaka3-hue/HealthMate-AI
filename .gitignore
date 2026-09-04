@@ -1,4 +1,4 @@
-# Python
+﻿# Python
 __pycache__/
 *.py[cod]
 *.pyo
@@ -39,3 +39,12 @@ Thumbs.db
 # Temporary project documentation
 project-structure.txt
 project_tree.txt
+
+# Local Git backup
+.git-old/
+
+# Generated API snapshot
+healthmate-openapi.json
+
+# Temporary backups
+*.bak

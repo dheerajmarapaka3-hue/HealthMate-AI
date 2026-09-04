@@ -1,8 +1,13 @@
-import {
+﻿import {
     useEffect,
     useRef,
     useState
 } from "react";
+
+import ReactMarkdown from "react-markdown";
+import remarkGfm from "remark-gfm";
+
+import { Pin, PinOff, Trash2, ArrowUp, LogOut } from "lucide-react";
 
 import {
     getConversations,
@@ -551,10 +556,7 @@ function Chat() {
 
         } catch (error) {
 
-            console.error(
-                "Failed to send message:",
-                error
-            );
+            console.error("Failed to send message:", error); console.error("ERROR MESSAGE:", error?.message);
 
 
             setStreamingResponse(
@@ -611,7 +613,7 @@ function Chat() {
 
                     <div className="sidebar-logo">
 
-                        ✦
+                        
 
                     </div>
 
@@ -709,7 +711,7 @@ function Chat() {
                                         {
 
                                             conversation.is_pinned
-                                                ? "📌 "
+                                                ? <Pin size={16} strokeWidth={2} />
                                                 : ""
 
                                         }
@@ -749,8 +751,8 @@ function Chat() {
                                         {
 
                                             conversation.is_pinned
-                                                ? "📌"
-                                                : "📍"
+                                                ? <Pin size={16} strokeWidth={2} />
+                                                : <PinOff size={16} strokeWidth={2} />
 
                                         }
 
@@ -771,7 +773,7 @@ function Chat() {
 
                                     >
 
-                                        🗑️
+                                        <Trash2 size={16} strokeWidth={2} />
 
                                     </button>
 
@@ -798,7 +800,7 @@ function Chat() {
 
                     <span>
 
-                        ↪
+                        <LogOut size={18} strokeWidth={2} />
 
                     </span>
 
@@ -862,7 +864,7 @@ function Chat() {
 
                             <div className="empty-icon">
 
-                                ✦
+                                
 
                             </div>
 
@@ -895,7 +897,7 @@ function Chat() {
 
                                 <div className="empty-icon">
 
-                                    ✦
+                                    
 
                                 </div>
 
@@ -964,13 +966,13 @@ function Chat() {
 
                                     <div>
 
-                                        {
+    <ReactMarkdown
+        remarkPlugins={[remarkGfm]}
+    >
+        {message.content}
+    </ReactMarkdown>
 
-                                            message.content
-
-                                        }
-
-                                    </div>
+</div>
 
                                 </div>
 
@@ -996,13 +998,13 @@ function Chat() {
 
                                 <div>
 
-                                    {
+    <ReactMarkdown
+        remarkPlugins={[remarkGfm]}
+    >
+        {streamingResponse}
+    </ReactMarkdown>
 
-                                        streamingResponse
-
-                                    }
-
-                                </div>
+</div>
 
                             </div>
 
@@ -1099,7 +1101,7 @@ function Chat() {
 
                             >
 
-                                ↑
+                                <ArrowUp size={18} strokeWidth={2.5} />
 
                             </button>
 
@@ -1126,3 +1128,12 @@ function Chat() {
 
 
 export default Chat;
+
+
+
+
+
+
+
+
+
