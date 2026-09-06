@@ -1,5 +1,5 @@
 /* =====================================================
-   HEALTHMATE AI — GLOBAL DESIGN SYSTEM
+   HEALTHMATE AI â€” GLOBAL DESIGN SYSTEM
 ===================================================== */
 
 :root {
@@ -1955,7 +1955,7 @@ button {
 
     .conversation-item::before {
 
-        content: "✦";
+        content: "âœ¦";
 
         display: block;
 
@@ -1975,7 +1975,7 @@ button {
 
     .logout-button::before {
 
-        content: "↪";
+        content: "â†ª";
 
         font-size: 18px;
 
@@ -2571,4 +2571,359 @@ button {
 
     }
 
+}
+
+.dashboard-page {
+    min-height: 100vh;
+    padding: 32px 20px;
+}
+
+.dashboard-container {
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 24px;
+    margin-bottom: 28px;
+}
+
+.dashboard-header h1 {
+    margin: 0 0 8px;
+}
+
+.dashboard-header p {
+    margin: 0;
+    opacity: 0.75;
+}
+
+.dashboard-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.dashboard-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    padding: 10px 16px;
+    border-radius: 10px;
+    border: 1px solid currentColor;
+}
+
+.dashboard-button.secondary {
+    opacity: 0.8;
+}
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 28px;
+}
+
+.dashboard-card {
+    padding: 20px;
+    border: 1px solid rgba(127, 127, 127, 0.25);
+    border-radius: 16px;
+}
+
+.dashboard-card-title {
+    font-size: 14px;
+    opacity: 0.7;
+    margin-bottom: 10px;
+}
+
+.dashboard-card-value {
+    font-size: 30px;
+    font-weight: 700;
+}
+
+.dashboard-card-subtitle {
+    margin-top: 6px;
+    font-size: 13px;
+    opacity: 0.7;
+}
+
+.dashboard-section {
+    padding: 24px;
+    border: 1px solid rgba(127, 127, 127, 0.25);
+    border-radius: 16px;
+    margin-bottom: 20px;
+}
+
+.dashboard-section h2 {
+    margin-top: 0;
+}
+
+.dashboard-profile {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 28px;
+}
+
+.dashboard-profile-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 13px 0;
+    border-bottom: 1px solid rgba(127, 127, 127, 0.15);
+}
+
+.dashboard-profile-row span {
+    opacity: 0.7;
+}
+
+.dashboard-profile-row strong {
+    text-align: right;
+    word-break: break-word;
+}
+
+.dashboard-empty {
+    padding: 20px 0;
+}
+
+.dashboard-note {
+    opacity: 0.85;
+}
+
+@media (max-width: 800px) {
+
+    .dashboard-header {
+        flex-direction: column;
+    }
+
+    .dashboard-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .dashboard-profile {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+/* ===== HealthMate AI Phase 3.8 UI Polish ===== */
+
+.healthmate-nav {
+    width: 100%;
+    background: var(--background, #ffffff);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.healthmate-nav-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    min-height: 64px;
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.healthmate-brand {
+    font-size: 20px;
+    font-weight: 700;
+    text-decoration: none;
+    color: inherit;
+    white-space: nowrap;
+}
+
+.healthmate-nav-links {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 18px;
+    flex-wrap: wrap;
+}
+
+.healthmate-nav-links a {
+    color: inherit;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    opacity: 0.82;
+    transition: opacity 0.2s ease;
+}
+
+.healthmate-nav-links a:hover {
+    opacity: 1;
+}
+
+.dashboard-page {
+    min-height: calc(100vh - 64px);
+}
+
+.dashboard-container {
+    width: min(1200px, calc(100% - 32px));
+    margin: 0 auto;
+    padding: 32px 0 48px;
+}
+
+.dashboard-section {
+    margin-top: 24px;
+}
+
+.dashboard-profile-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+}
+
+.dashboard-card {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.dashboard-action-button {
+    cursor: pointer;
+    transition:
+        transform 0.15s ease,
+        opacity 0.15s ease;
+}
+
+.dashboard-action-button:hover:not(:disabled) {
+    transform: translateY(-1px);
+}
+
+.dashboard-action-button:disabled {
+    cursor: not-allowed;
+    opacity: 0.65;
+}
+
+.dashboard-loading,
+.dashboard-empty,
+.dashboard-error,
+.dashboard-success {
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin-top: 12px;
+}
+
+.dashboard-profile-grid input,
+.dashboard-profile-grid select,
+.dashboard-section input,
+.dashboard-section select,
+.dashboard-section textarea {
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+@media (max-width: 800px) {
+    .healthmate-nav-inner {
+        min-height: auto;
+        padding: 14px 16px;
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .healthmate-nav-links {
+        width: 100%;
+        justify-content: flex-start;
+        gap: 12px 16px;
+    }
+
+    .dashboard-container {
+        width: min(100% - 24px, 1200px);
+        padding-top: 24px;
+    }
+
+    .dashboard-profile-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .healthmate-nav-links {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .healthmate-nav-links a {
+        font-size: 13px;
+    }
+
+    .dashboard-container {
+        width: min(100% - 20px, 1200px);
+    }
+
+    .dashboard-header h1 {
+        font-size: 28px;
+    }
+}
+
+/* HealthMate AI main navigation */
+.healthmate-nav {
+    width: 100%;
+    min-height: 64px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 28px;
+    box-sizing: border-box;
+    background: #071c19;
+    border-bottom: 1px solid rgba(75, 220, 200, 0.18);
+    color: #eafffb;
+    position: relative;
+    z-index: 100;
+}
+
+.healthmate-nav .healthmate-brand {
+    margin-right: 22px;
+    color: #eafffb;
+    text-decoration: none;
+    font-size: 20px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.healthmate-nav a:not(.healthmate-brand) {
+    color: #b9d9d4;
+    text-decoration: none;
+    padding: 9px 13px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.healthmate-nav a:not(.healthmate-brand):hover {
+    background: rgba(75, 220, 200, 0.12);
+    color: #6ff5e3;
+}
+
+@media (max-width: 900px) {
+    .healthmate-nav {
+        flex-wrap: wrap;
+        padding: 10px 16px;
+    }
+
+    .healthmate-nav .healthmate-brand {
+        width: 100%;
+        margin-right: 0;
+        margin-bottom: 4px;
+    }
+
+    .healthmate-nav a:not(.healthmate-brand) {
+        font-size: 13px;
+        padding: 8px 9px;
+    }
 }

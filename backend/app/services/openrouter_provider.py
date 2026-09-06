@@ -1,4 +1,4 @@
-from openai import OpenAI
+﻿from openai import OpenAI
 
 from app.core.config import settings
 from app.core.prompts import HEALTHMATE_SYSTEM_PROMPT
@@ -11,15 +11,38 @@ class OpenRouterProvider:
             api_key=settings.OPENROUTER_API_KEY,
             base_url="https://openrouter.ai/api/v1"
         )
+        self.model = settings.OPENROUTER_MODEL
 
     def generate_response_stream(
         self,
-        conversation_history: list[dict]
+        conversation_history: list[dict],
+        profile_context: dict | None = None
     ):
+        system_content = HEALTHMATE_SYSTEM_PROMPT
+
+        if profile_context:
+            profile_lines = []
+
+            for field, value in profile_context.items():
+                if value is not None and value != "":
+                    profile_lines.append(
+                        f"- {field.replace('_', ' ').title()}: {value}"
+                    )
+
+            if profile_lines:
+                system_content += (
+                    "\n\nUSER HEALTH PROFILE:\n"
+                    "Use this information to personalize responses "
+                    "when relevant. Do not mention or expose the profile "
+                    "unless it is relevant to the user's request. "
+                    "Do not assume missing information.\n"
+                    + "\n".join(profile_lines)
+                )
+
         messages = [
             {
                 "role": "system",
-                "content": HEALTHMATE_SYSTEM_PROMPT
+                "content": system_content
             }
         ]
 
@@ -63,3 +86,5 @@ class OpenRouterProvider:
                 f"{type(error).__name__}: {error}\n"
             )
             raise
+
+

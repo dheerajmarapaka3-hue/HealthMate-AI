@@ -31,3 +31,11 @@ def get_db():
 
     finally:
         db.close()
+
+# Import models so SQLAlchemy metadata includes all tables.
+try:
+    from app.models.medical_report import MedicalReport
+except Exception:
+    pass
+
+from app.models.health_tracking import Medication, HealthMeasurement

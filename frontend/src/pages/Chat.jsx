@@ -1,4 +1,4 @@
-﻿import {
+import {
     useEffect,
     useRef,
     useState
@@ -7,7 +7,7 @@
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 
-import { Pin, PinOff, Trash2, ArrowUp, LogOut } from "lucide-react";
+import { Pin, PinOff, Trash2, ArrowUp } from "lucide-react";
 
 import {
     getConversations,
@@ -591,18 +591,6 @@ function Chat() {
     };
 
 
-    const handleLogout = () => {
-
-        localStorage.removeItem(
-            "access_token"
-        );
-
-
-        window.location.href = "/";
-
-    };
-
-
     return (
 
         <div className="chat-page">
@@ -786,32 +774,6 @@ function Chat() {
                     )}
 
                 </div>
-
-
-                <button
-
-                    className="logout-button"
-
-                    onClick={
-                        handleLogout
-                    }
-
-                >
-
-                    <span>
-
-                        <LogOut size={18} strokeWidth={2} />
-
-                    </span>
-
-
-                    <span>
-
-                        Sign out
-
-                    </span>
-
-                </button>
 
             </aside>
 

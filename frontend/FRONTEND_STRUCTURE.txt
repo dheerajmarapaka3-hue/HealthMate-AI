@@ -1,0 +1,75 @@
+﻿HEALTHMATE AI FRONTEND STRUCTURE
+============================
+Generated: 09/06/2026 13:27:26
+
+FILES:
+src\App.css	34628 bytes
+src\App.jsx	4792 bytes
+src\App.jsx.phase39-before	3452 bytes
+src\App.jsx.phase39-navfix-backup	3736 bytes
+src\index.css	35753 bytes
+src\index.css.before-redesign	35741 bytes
+src\main.jsx	241 bytes
+src\api\apiClient.js	1058 bytes
+src\api\authApi.js	380 bytes
+src\api\chatApi.js	4703 bytes
+src\api\healthTrackingApi.js	1262 bytes
+src\api\medicalReportsApi.js	721 bytes
+src\api\medicalReportsApi.js.before-upload-fix	641 bytes
+src\api\profileApi.js	578 bytes
+src\assets\hero.png	13057 bytes
+src\assets\react.svg	4126 bytes
+src\assets\vite.svg	8709 bytes
+src\components\MessageBubble.jsx	427 bytes
+src\pages\Chat.css	9005 bytes
+src\pages\Chat.css.before-redesign	20032 bytes
+src\pages\Chat.jsx	23545 bytes
+src\pages\Chat.jsx.bak	24223 bytes
+src\pages\Chat.jsx.before-redesign	24167 bytes
+src\pages\Dashboard.jsx	21741 bytes
+src\pages\Dashboard.jsx.before-redesign	15168 bytes
+src\pages\HealthTracking.jsx	22675 bytes
+src\pages\HealthTracking.jsx.before-redesign	22675 bytes
+src\pages\Login.jsx	4536 bytes
+src\pages\MedicalReports.jsx	16356 bytes
+src\pages\MedicalReports.jsx.before-detail-fix	15609 bytes
+src\pages\MedicalReports.jsx.before-redesign	9142 bytes
+src\pages\Profile.jsx	13473 bytes
+src\pages\ProfileSetup.jsx	10683 bytes
+src\pages\Register.jsx	6185 bytes
+
+APP ROUTES / IMPORTS
+====================
+import { BrowserRouter, Routes, Route, Navigate, NavLink } from "react-router-dom";
+import { useState } from "react";
+import {
+import Login from "./pages/Login";
+import Register from "./pages/Register";
+import Chat from "./pages/Chat";
+import Profile from "./pages/Profile";
+import ProfileSetup from "./pages/ProfileSetup";
+import Dashboard from "./pages/Dashboard";
+import MedicalReports from "./pages/MedicalReports";
+import HealthTracking from "./pages/HealthTracking";
+import "./App.css";
+function ProtectedRoute({ children }) {
+    return <Navigate to="/" replace />;
+    <ProtectedRoute>
+    </ProtectedRoute>
+    <BrowserRouter>
+        <Route path="/" element={<Login />} />
+        <Route path="/register" element={<Register />} />
+            <ProtectedRoute>
+            </ProtectedRoute>
+        <Route path="*" element={<Navigate to="/" replace />} />
+    </BrowserRouter>
+
+PACKAGE DEPENDENCIES
+====================
+axios: ^1.18.1
+lucide-react: ^1.25.0
+react: ^19.2.7
+react-dom: ^19.2.7
+react-markdown: ^10.1.0
+react-router-dom: ^7.18.1
+remark-gfm: ^4.0.1
